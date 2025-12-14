@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+} 
+#container img{
+    height: 100%;
+    width: 100%;
+    border-radius: 16px;
+    box-shadow: 0px 5px 50px;
+   
+}
+#container{
+    border: 2px solid red;
+    background-color: white;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    height: 300px;
+    width: 500px;
+    position: relative;
+    flex-wrap: wrap;
+    overflow: hidden;
+   
+}
+/*#pre{
+    position: absolute;
+    top: 50%;
+    left: 5px;
+}
+#next{
+    position: absolute;
+    top: 50%;
+    right: 5px;
+}*/
+
+
+</style>
+<body>
+     <button onclick="prev()" id="pre">pre</button>
+    <div id="container">
+    <img id="displayImg" src="" alt="Current Image">
+    
+    </div>
+        <button onclick="next()" id="next">Next</button>
+</body>
+
+<script>
+const imgeURLs = [
+    "https://tse4.mm.bing.net/th/id/OIP.K95RGs_hYGVk8LGPSeedjwHaEK?pid=Api&P=0&h=220",
+    "https://tse4.mm.bing.net/th/id/OIP.mW7QPu7H2v9MsU-LslJlTwHaE8?pid=Api&P=0&h=220",
+    "https://ichef.bbci.co.uk/news/999/cpsprodpb/15951/production/_117310488_16.jpg"
+];
+
+let index = 0;
+
+function showImage() {
+    const imgElement = document.getElementById('displayImg');
+    imgElement.src = imgeURLs[index];
+    imgElement.alt = 'Description of ' + imgeURLs[index];
+}
+
+function prev() {
+    index--;
+    if (index < 0) {
+        index = imgeURLs.length - 1;
+    }
+    showImage();
+}
+
+function next() {
+    index++;
+    if (index >= imgeURLs.length) {
+        index = 0;
+    }
+    showImage();
+}
+
+// Initialize
+showImage();
+</script>
+</html>
